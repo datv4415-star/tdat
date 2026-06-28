@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Góc Nhỏ Dễ Thương</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bg 10s infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.phone{
+    width:360px;
+    height:720px;
+    background:#222;
+    border-radius:40px;
+    padding:15px;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    position:relative;
+}
+
+.phone::before{
+    content:"";
+    position:absolute;
+    width:130px;
+    height:25px;
+    background:#222;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(#ffe6f2,#fff0f7);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#ff4f9a;
+    margin-bottom:20px;
+    animation:zoom 2s infinite;
+}
+
+@keyframes zoom{
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+.cute{
+    width:150px;
+    animation:float 3s infinite;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+#message{
+    font-size:20px;
+    color:#555;
+    margin:25px 0;
+    line-height:30px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff69b4;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.heart{
+    position:absolute;
+    animation:fly 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fly{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-700px);
+        opacity:0;
+    }
+}
+
+.flower{
+    position:absolute;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(800px) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+    <div class="screen">
+
+        <h1>🌸 Góc Nhỏ Dễ Thương 🌸</h1>
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+class="cute">
+
+<p id="message">
+    Chúc bạn luôn vui vẻ và gặp thật nhiều may mắn 💖
+</p>
+
+<button onclick="window.location.href='trang2.html'">
+    ✨ Nhấn vào đây ✨
+</button>
+
+    </div>
+</div>
+
+<script>
+const messages = [
+"Bạn là cô gái tuyệt vời nhất 💖",
+"Chúc bạn luôn xinh đẹp 🌸",
+"Cười nhiều lên nhé 🥰",
+"Chúc mọi điều tốt đẹp đến với bạn ✨",
+"Bạn luôn tỏa sáng như những vì sao ⭐",
+"Hôm nay bạn thật đáng yêu 💕"
+];
+
+function changeMessage(){
+
+    let random =
+    Math.floor(Math.random()*messages.length);
+
+    document.getElementById("message").innerHTML =
+    messages[random];
+
+    for(let i=0;i<15;i++){
+        createHeart();
+    }
+}
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+
+    heart.style.left=
+    Math.random()*300+"px";
+
+    heart.style.bottom="100px";
+
+    heart.style.fontSize=
+    Math.random()*20+20+"px";
+
+    document.querySelector(".screen")
+    .appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+function createFlower(){
+
+    const flower =
+    document.createElement("div");
+
+    flower.classList.add("flower");
+    flower.innerHTML="🌸";
+
+    flower.style.left=
+    Math.random()*340+"px";
+
+    flower.style.fontSize=
+    Math.random()*20+15+"px";
+
+    flower.style.animationDuration=
+    Math.random()*5+5+"s";
+
+    document.querySelector(".screen")
+    .appendChild(flower);
+
+    setTimeout(()=>{
+        flower.remove();
+    },10000);
+}
+
+setInterval(createFlower,500);
+</script>
+
+</body>
+</html>
